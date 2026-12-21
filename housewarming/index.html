@@ -18,9 +18,9 @@ html,body{margin:0;height:100%;background:#1b1d1c;color:var(--ink);font:16px/1.5
 </head>
 <body>
 <style>
-main{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;text-align:center;padding:24px 22px calc(28px + env(safe-area-inset-bottom))}
-.bg{position:absolute;inset:0;background:#1b1d1c url(house.jpg) 48% 50%/cover no-repeat;animation:zoom 9s ease-out both}
-.shade{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(0,0,0,.05) 0%,rgba(0,0,0,.05) 35%,rgba(0,0,0,.72) 68%,rgba(0,0,0,.88) 100%)}
+main{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:22px;text-align:center;padding:20px 16px calc(24px + env(safe-area-inset-bottom));overflow-y:auto}
+.bg{position:absolute;inset:-60px;background:#1b1d1c url(house.jpg) center/cover no-repeat;filter:blur(28px) brightness(.4)}
+.photo{position:relative;display:block;width:100%;max-width:1000px;max-height:52vh;object-fit:contain;border-radius:12px;box-shadow:0 18px 40px rgba(0,0,0,.5);animation:zoom 1.2s ease-out both}
 .box{position:relative;max-width:560px;width:100%;display:flex;flex-direction:column;align-items:center;gap:10px;animation:up 1s .3s ease-out both}
 h1{margin:0;font:600 clamp(40px,11vw,64px)/1.05 'Cormorant Garamond',Georgia,serif}
 .safe{margin:0;font:500 italic clamp(24px,6.5vw,34px)/1.2 'Cormorant Garamond',Georgia,serif;color:var(--gold)}
@@ -29,14 +29,14 @@ h1{margin:0;font:600 clamp(40px,11vw,64px)/1.05 'Cormorant Garamond',Georgia,ser
 .btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .note{margin:4px 0 0;font-size:14px;opacity:.85}
 .bar{width:100%;max-width:360px;height:3px;border-radius:3px;background:rgba(255,255,255,.2);overflow:hidden}
-.bar i{display:block;height:100%;width:0;background:var(--gold);animation:fill 3s linear forwards}
-@keyframes zoom{from{transform:scale(1.08)}to{transform:scale(1)}}
+.bar i{display:block;height:100%;width:0;background:var(--gold);animation:fill 7s linear forwards}
+@keyframes zoom{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
 @keyframes up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 @keyframes fill{to{width:100%}}
 </style>
 <main>
-<div class="bg" role="img" aria-label="Our new home"></div>
-<div class="shade"></div>
+<div class="bg" aria-hidden="true"></div>
+<img class="photo" src="house.jpg" alt="Our new home" width="1492" height="672">
 <div class="box">
 <h1>We are waiting for you!!!!</h1>
 <p class="safe">Have a safe journey</p>
@@ -56,7 +56,7 @@ setTimeout(() => {
   setTimeout(() => {
     document.getElementById('note').textContent = 'Tap the button above if the map did not open.';
   }, 1500);
-}, 3000);
+}, 7000);
 }
 </script>
 </body>
