@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>We are waiting for you</title>
+<meta property="og:title" content="We are waiting for you!">
+<meta property="og:image" content="house.jpg">
+<link rel="preload" as="image" href="house.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,500&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--gold:#E8C77A;--ink:#FFFFFF}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:#1b1d1c;color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow:hidden}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+main{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;text-align:center;padding:24px 22px calc(28px + env(safe-area-inset-bottom))}
+.bg{position:absolute;inset:0;background:#1b1d1c url(house.jpg) 48% 50%/cover no-repeat;animation:zoom 9s ease-out both}
+.shade{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(0,0,0,.05) 0%,rgba(0,0,0,.05) 35%,rgba(0,0,0,.72) 68%,rgba(0,0,0,.88) 100%)}
+.box{position:relative;max-width:560px;width:100%;display:flex;flex-direction:column;align-items:center;gap:10px;animation:up 1s .3s ease-out both}
+h1{margin:0;font:600 clamp(40px,11vw,64px)/1.05 'Cormorant Garamond',Georgia,serif}
+.safe{margin:0;font:500 italic clamp(24px,6.5vw,34px)/1.2 'Cormorant Garamond',Georgia,serif;color:var(--gold)}
+.when{margin:6px 0 0;font-size:16px;opacity:.9}
+.btn{margin-top:14px;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;width:100%;max-width:360px;padding:12px 22px;border-radius:999px;background:var(--gold);color:#1b1d1c;font-weight:600;font-size:17px;text-decoration:none}
+.btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.note{margin:4px 0 0;font-size:14px;opacity:.85}
+.bar{width:100%;max-width:360px;height:3px;border-radius:3px;background:rgba(255,255,255,.2);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--gold);animation:fill 4s linear .4s forwards}
+@keyframes zoom{from{transform:scale(1.08)}to{transform:scale(1)}}
+@keyframes up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes fill{to{width:100%}}
+</style>
+<main>
+<div class="bg" role="img" aria-label="Our new home"></div>
+<div class="shade"></div>
+<div class="box">
+<h1>We are waiting for you!!!!</h1>
+<p class="safe">Have a safe journey</p>
+<p class="when">Saturday, 26 December 2026 · from 11:00 AM<br>Chitteda, Virajpet</p>
+<a class="btn" id="go" href="https://www.google.com/maps/search/?api=1&amp;query=12.183515%2C75.7664167">
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"></path><circle cx="12" cy="9.5" r="2.5"></circle></svg>
+Open location in Google Maps</a>
+<div class="bar" aria-hidden="true"><i></i></div>
+<p class="note" id="note">Taking you to the map…</p>
+</div>
+</main>
+<script>
+{
+const url = document.getElementById('go').href;
+setTimeout(() => {
+  try { window.location.href = url; } catch (e) {}
+  setTimeout(() => {
+    document.getElementById('note').textContent = 'Tap the button above if the map did not open.';
+  }, 1500);
+}, 4400);
+}
+</script>
+</body>
+</html>
